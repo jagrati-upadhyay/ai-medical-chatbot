@@ -19,15 +19,11 @@
 
 </head>
 
-
 <body>
 
     <div class="app-container">
 
-
-        <!-- ================================= -->
         <!-- TOP HEADER -->
-        <!-- ================================= -->
 
         <header class="app-header">
 
@@ -54,17 +50,11 @@
         </header>
 
 
-
-        <!-- ================================= -->
         <!-- MAIN LAYOUT -->
-        <!-- ================================= -->
 
         <div class="main-layout">
 
-
-            <!-- ================================= -->
             <!-- CHAT HISTORY SIDEBAR -->
-            <!-- ================================= -->
 
             <aside class="chat-sidebar">
 
@@ -78,14 +68,12 @@
 
                 </div>
 
-
                 <button
                     onclick="newChat()"
                     class="sidebar-new-chat"
                 >
                     ➕ New Chat
                 </button>
-
 
                 <div id="chat-history-list">
 
@@ -96,17 +84,11 @@
             </aside>
 
 
-
-            <!-- ================================= -->
             <!-- MAIN CHAT AREA -->
-            <!-- ================================= -->
 
             <main class="chat-area">
 
-
-                <!-- ================================= -->
                 <!-- WELCOME BANNER -->
-                <!-- ================================= -->
 
                 <section class="welcome-banner">
 
@@ -129,7 +111,6 @@
 
                     </div>
 
-
                     <div class="welcome-icon">
                         🤖
                     </div>
@@ -137,10 +118,53 @@
                 </section>
 
 
+                <!-- CHAT BOX -->
 
-                <!-- ================================= -->
+                <section id="chat-box">
+
+                    <div class="bot-message">
+
+                        Hello! 👋 I am your AI Medical Assistant.
+
+                    </div>
+
+                </section>
+
+
+                <!-- INPUT AREA -->
+
+                <div class="input-area">
+
+                    <input
+                        type="text"
+                        id="user-input"
+                        placeholder="Describe your symptoms..."
+                    >
+
+                    <button
+                        onclick="sendMessage()"
+                    >
+                        📤 Send
+                    </button>
+
+                    <button
+                        onclick="newChat()"
+                        class="new-chat-btn"
+                    >
+                        ➕ New Chat
+                    </button>
+
+                    <button
+                        onclick="clearChat()"
+                        class="clear-btn"
+                    >
+                        🗑️ Clear Chat
+                    </button>
+
+                </div>
+
+
                 <!-- HOW IT WORKS -->
-                <!-- ================================= -->
 
                 <section class="how-it-works">
 
@@ -158,9 +182,7 @@
 
                     </div>
 
-
                     <div class="workflow">
-
 
                         <div class="workflow-step">
 
@@ -178,7 +200,6 @@
                             </p>
 
                         </div>
-
 
 
                         <div class="workflow-step">
@@ -199,7 +220,6 @@
                         </div>
 
 
-
                         <div class="workflow-step">
 
                             <div class="workflow-icon">
@@ -216,7 +236,6 @@
                             </p>
 
                         </div>
-
 
 
                         <div class="workflow-step">
@@ -236,16 +255,12 @@
 
                         </div>
 
-
                     </div>
 
                 </section>
 
 
-
-                <!-- ================================= -->
                 <!-- MEDICAL DISCLAIMER -->
-                <!-- ================================= -->
 
                 <section class="medical-disclaimer">
 
@@ -261,14 +276,12 @@
 
                     </div>
 
-
                     <p>
                         This AI Medical Assistant provides general
                         health information for educational purposes only.
                         It does not provide medical diagnosis, treatment,
                         or prescriptions.
                     </p>
-
 
                     <p>
                         If you are experiencing a medical emergency,
@@ -278,62 +291,6 @@
 
                 </section>
 
-
-
-                <!-- ================================= -->
-                <!-- CHAT BOX -->
-                <!-- ================================= -->
-
-                <section id="chat-box">
-
-                    <div class="bot-message">
-
-                        Hello! 👋 I am your AI Medical Assistant.
-
-                    </div>
-
-                </section>
-
-
-
-                <!-- ================================= -->
-                <!-- INPUT AREA -->
-                <!-- ================================= -->
-
-                <div class="input-area">
-
-                    <input
-                        type="text"
-                        id="user-input"
-                        placeholder="Describe your symptoms..."
-                    >
-
-
-                    <button
-                        onclick="sendMessage()"
-                    >
-                        📤 Send
-                    </button>
-
-
-                    <button
-                        onclick="newChat()"
-                        class="new-chat-btn"
-                    >
-                        ➕ New Chat
-                    </button>
-
-
-                    <button
-                        onclick="clearChat()"
-                        class="clear-btn"
-                    >
-                        🗑️ Clear Chat
-                    </button>
-
-                </div>
-
-
             </main>
 
         </div>
@@ -341,15 +298,11 @@
     </div>
 
 
-
-    <!-- ================================= -->
     <!-- JAVASCRIPT -->
-    <!-- ================================= -->
 
     <script
         src="{{ url_for('static', filename='script.js') }}"
     ></script>
-
 
 </body>
 

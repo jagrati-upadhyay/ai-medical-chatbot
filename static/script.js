@@ -286,58 +286,128 @@ sendButton.disabled = false;
 // --------------------------------
 function formatAIResponse(text) {
 
-    // Escape HTML to prevent unwanted HTML injection
-    let formatted = text
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;");
+    // Escape HTML for safety
+    let lines = text
+        .replace(/\r\n/g, "\n")
+        .split("\n");
 
-    // Bold text: **text**
-    formatted = formatted.replace(
-        /\*\*(.*?)\*\*/g,
-        "<strong>$1</strong>"
-    );
+    let html = "";
+    let inList = false;
+    let listType = "";
 
-    // Headings: ### Heading
-    formatted = formatted.replace(
-        /^### (.*)$/gm,
-        "<h4>$1</h4>"
-    );
+    function escapeHTML(str) {
+        return str
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#039;");
+    }
 
-    formatted = formatted.replace(
-        /^## (.*)$/gm,
-        "<h3>$1</h3>"
-    );
+    function formatInline(str) {
 
-    formatted = formatted.replace(
-        /^# (.*)$/gm,
-        "<h2>$1</h2>"
-    );
+        str = escapeHTML(str);
 
-    // Bullet points
-    formatted = formatted.replace(
-        /^[-•] (.*)$/gm,
-        "<li>$1</li>"
-    );
+        // Bold text
+        str = str.replace(
+            /\*\*(.*?)\*\*/g,
+            "<strong>$1</strong>"
+        );
 
-    // Numbered points
-    formatted = formatted.replace(
-        /^\d+\.\s(.*)$/gm,
-        "<li>$1</li>"
-    );
+        // Italic text
+        str = str.replace(
+            /\*(.*?)\*/g,
+            "<em>$1</em>"
+        );
 
-    // Convert consecutive <li> elements into <ul>
-    formatted = formatted.replace(
-        /(<li>.*?<\/li>\s*)+/gs,
-        function(match) {
-            return "<ul>" + match + "</ul>";
+        return str;
+    }
+
+    function closeList() {
+        if (inList) {
+            html += listType === "ol" ? "</ol>" : "</ul>";
+            inList = false;
+            listType = "";
         }
-    );
+    }
 
-    // Convert remaining line breaks
-    formatted = formatted.replace(/\n/g, "<br>");
+    lines.forEach(line => {
 
-    return formatted;
+        line = line.trim();
+
+        // Empty line
+        if (!line) {
+            closeList();
+            return;
+        }
+
+        // Horizontal separator
+        if (/^[-*_]{3,}$/.test(line)) {
+            closeList();
+            html += '<hr class="response-divider">';
+            return;
+        }
+
+        // Headings
+        let heading = line.match(/^(#{1,3})\s+(.+)$/);
+
+        if (heading) {
+            closeList();
+
+            html += `
+                <h3 class="response-heading">
+                    ${formatInline(heading[2])}
+                </h3>
+            `;
+            return;
+        }
+
+        // Bullet points
+        let bullet = line.match(/^[-*+]\s+(.+)$/);
+
+        if (bullet) {
+
+            if (!inList || listType !== "ul") {
+                closeList();
+                html += '<ul class="response-list">';
+                inList = true;
+                listType = "ul";
+            }
+
+            html += `<li>${formatInline(bullet[1])}</li>`;
+            return;
+        }
+
+        // Numbered points
+        let numbered = line.match(/^\d+[.)]\s+(.+)$/);
+
+        if (numbered) {
+
+            if (!inList || listType !== "ol") {
+                closeList();
+                html += '<ol class="response-list">';
+                inList = true;
+                listType = "ol";
+            }
+
+            html += `<li>${formatInline(numbered[1])}</li>`;
+            return;
+        }
+
+        // Normal paragraph
+        closeList();
+
+        html += `
+            <p class="response-paragraph">
+                ${formatInline(line)}
+            </p>
+        `;
+
+    });
+
+    closeList();
+
+    return `<div class="formatted-response">${html}</div>`;
 }
 
 // --------------------------------
